@@ -19,3 +19,7 @@ footer{height:59vw}footer .banner{height:24.6vw}footer .photo{left:41.5%;top:13.
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .cta h2{paint-order:stroke fill;-webkit-text-stroke:.39vw #edeae5}
 @media(min-width:651px){.role{font-size:1.61vw}.role strong{letter-spacing:-.012em}}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:2.6vw}
+.card:nth-child(2){background:radial-gradient(ellipse 90% 48% at 19% 0%,#c63629,transparent 80%),#131313}
+@media(min-width:651px) and (max-width:900px){.card{padding:3vw;min-height:42vw}.card h3{font-size:3.6vw}}
+@media(max-width:650px){.grid{grid-template-columns:1fr;gap:6vw;padding:0 2vw}.card{padding:6vw;min-height:60vw}.card:nth-child(even){top:0}.card h3{font-size:8vw}.card p{margin:3vw 0}.card:before{font-size:55vw}}
