@@ -48,3 +48,67 @@ footer { border-top: 1px solid #dad7d3; padding-top: 24px; color: #656168; font-
   h1 { font-size: 2.4rem; }
   nav { font-size: 0.9rem; column-gap: 14px; }
 }
+
+/* Keep the illustration in the space beside the reading column. */
+.winter {
+  --edge: min(24vw, 50vw - 382px, 41vh);
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(to right, #dfedf4, transparent var(--edge)),
+              linear-gradient(to left, #dfedf4, transparent var(--edge));
+}
+
+.winter::before, .winter::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--edge);
+  background-image: url("snow.svg"), url("snow.svg"), url("pines.svg");
+  background-size: 200px 320px, 140px 224px, 100% auto;
+  background-repeat: repeat, repeat, no-repeat;
+  animation: snowfall 16s linear infinite;
+}
+.winter::after {
+  left: auto;
+  right: 0;
+  transform: scaleX(-1);
+  background-size: 200px 320px, 140px 224px, 85% auto;
+  animation-delay: -7s;
+  animation-duration: 19s;
+}
+
+@keyframes snowfall {
+  from { background-position: 0 0, 80px 40px, left bottom; }
+  50%  { background-position: 18px 320px, 68px 152px, left bottom; }
+  to   { background-position: 0 640px, 80px 264px, left bottom; }
+}
+
+footer { display: flex; justify-content: space-between; }
+label { cursor: pointer; }
+input { vertical-align: middle; accent-color: #476f7a; }
+body:has(#pause:checked) .winter::before,
+body:has(#pause:checked) .winter::after { animation-play-state: paused; }
+
+/* Narrow screens have room for a single grove beside the portrait. */
+@media (max-width: 940px) {
+  .winter {
+    position: absolute;
+    left: auto;
+    width: min(34%, 100vw - 234px);
+    height: 128px;
+    background: linear-gradient(to left, #dfedf4, transparent);
+    mask-image: linear-gradient(black 85%, transparent);
+  }
+  .winter::before { display: none; }
+  .winter::after { width: 100%; background-size: 200px 320px, 140px 224px, 68px auto; }
+}
+@media (min-width: 601px) and (max-width: 940px) {
+  .winter { width: 21%; height: 126px; }
+  .winter::after { background-size: 200px 320px, 140px 224px, 58px auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .winter::before, .winter::after { animation-play-state: paused; }
+  footer label { display: none; }
+}
