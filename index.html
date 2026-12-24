@@ -6,7 +6,7 @@
   <title>Reva Bharol | Portfolio</title>
   <meta name="description" content="Reva Bharol’s Python projects and AI experiments in model evaluation, language processing and forecasting.">
   <link rel="icon" href="reva.jpg">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
   <div class="winter" aria-hidden="true"></div>
@@ -36,49 +36,94 @@
       <div class="cards">
         <article>
           <small>Python · Ollama · SQLite</small><h3><a href="https://github.com/reva572/timekeeper-local-agent" target="_blank" rel="noopener noreferrer">Timekeeper Local Agent</a></h3>
-          <p>Type “Log 30 minutes on Atlas” and Hermes 3 selects a Python tool to save the session in SQLite. The agent also tracks weekly goals and generates reports offline on Apple Silicon Macs.</p>
+          <p>Log work in plain English, set weekly goals and check your progress. Timekeeper runs offline on Apple Silicon Macs after installation.</p>
+          <details class="explanation">
+            <summary>How it works<span class="sr"> for Timekeeper Local Agent</span></summary>
+            <p>Hermes 3 runs through Ollama on the Mac. It chooses one of three Python tools to log minutes, update a weekly goal or read a report. SQLite saves the journal between sessions.</p>
+            <p><strong>Example</strong> After logging 30 minutes on Atlas, ask “How much time did I spend on Atlas this week?” The report adds up the sessions you entered for that project from Monday through Sunday.</p>
+          </details>
         </article>
         <article>
           <small>Live app · Voice translation</small><h3><a href="https://polyglot-one-mauve.vercel.app/app" target="_blank" rel="noopener noreferrer">Flomera</a></h3>
-          <p>Two callers can speak different languages and read captions in their own language. With both callers’ consent, the app translates live speech between Hindi, Kannada, Tamil, Telugu and Marathi.</p>
+          <p>Flomera translates live calls in both directions and displays captions. It supports Hindi, Kannada, Tamil, Telugu and Marathi.</p>
+          <details class="explanation">
+            <summary>How it works<span class="sr"> for Flomera</span></summary>
+            <p>Each caller speaks in their own language and reads translated captions during the call. Both people must agree before translation starts.</p>
+            <p><strong>Example</strong> Imagine a Hindi speaker calling a Kannada speaker. The first caller can read the reply in Hindi, while the second follows the conversation in Kannada.</p>
+          </details>
         </article>
       </div>
     </section>
     <section id="lab">
       <h2>AI engineering experiments</h2>
-      <p>Fourteen small Python projects, each built around a question. Open a topic to browse the experiments, then select a title to see the code and examples.</p>
+      <p>Fourteen small Python projects, each built around a question. Open a topic, then choose “How it works” for a walkthrough or select a project title for the code.</p>
       <details open>
         <summary>Classification &amp; recommendations <span>(3)</span></summary>
         <article>
           <h3><a href="https://github.com/reva572/ai-engineering-portfolio/tree/main/spam-filter" target="_blank" rel="noopener noreferrer">SMS Spam Filter</a></h3>
           <p>How does a spam filter read “Free for lunch?” This demo learns word frequencies from 12 sample texts and shows which words point toward spam or a personal message.</p>
+          <details class="explanation">
+            <summary>How it works<span class="sr"> for SMS Spam Filter</span></summary>
+            <p>The Naive Bayes classifier counts words in six spam texts and six personal texts. It combines the evidence from each familiar word. If it recognizes none, it returns “Unknown.”</p>
+            <p><strong>Example</strong> When I ran “Free for lunch?”, the result was “Personal.” The word “free” favors spam, but “for” and “lunch” together outweigh it.</p>
+          </details>
         </article>
         <article>
           <h3><a href="https://github.com/reva572/ai-engineering-portfolio/tree/main/movie-recommender" target="_blank" rel="noopener noreferrer">Movie Recommender</a></h3>
           <p>Pick a favorite from six fictional films. The program ranks up to three matches by the fraction of genre tags the films share and lists the tags behind each suggestion.</p>
+          <details class="explanation">
+            <summary>How it works<span class="sr"> for Movie Recommender</span></summary>
+            <p>The recommender divides the number of shared genres by the total number of distinct genres across both films. This measure is called Jaccard similarity.</p>
+            <p><strong>Example</strong> Moon Signal and Silent Orbit share space and mystery. Only Moon Signal also has adventure, so the overlap is 2 out of 3, or about 67%. That percentage describes the tags, not the chance you’ll enjoy the film.</p>
+          </details>
         </article>
         <article>
           <h3><a href="https://github.com/reva572/ai-engineering-portfolio/tree/main/ticket-router" target="_blank" rel="noopener noreferrer">Support Ticket Router</a></h3>
           <p>The router compares a new message with nine labeled examples. It sends “I was charged twice” to Billing and flags requests that match two teams for human review.</p>
+          <details class="explanation">
+            <summary>How it works<span class="sr"> for Support Ticket Router</span></summary>
+            <p>The router removes common words and compares the remaining words with labeled tickets. It asks a person to review the message if the best match is weak or the top two scores are too close.</p>
+            <p><strong>Example</strong> “Download invoice reset password” mentions both billing and account access. The sample routes it to human review so someone can decide which issue to handle first.</p>
+          </details>
         </article>
       </details>
       <details>
         <summary>Model evaluation <span>(4)</span></summary>
         <article>
           <h3><a href="https://github.com/reva572/ai-engineering-portfolio/tree/main/answer-regression" target="_blank" rel="noopener noreferrer">Answer Regression Checker</a></h3>
-          <p>Two versions of an assistant both score 3 out of 4 in the sample. Comparing their answers side by side reveals a fixed multiplication error and a new mistake about a planet.</p>
+          <p>Compare two versions of an assistant question by question to uncover mistakes hidden by an unchanged accuracy score.</p>
+          <details class="explanation">
+            <summary>How it works<span class="sr"> for Answer Regression Checker</span></summary>
+            <p>The checker reads each question, expected answer and pair of responses from a CSV file. It compares each response with the expected answer and separates fixes from newly incorrect answers.</p>
+            <p><strong>Example</strong> In the sample, the new assistant corrects 7 × 8 from 54 to 56 but changes the planet closest to the Sun from Mercury to Venus. One fix and one new error cancel each other out in the overall score.</p>
+          </details>
         </article>
         <article>
           <h3><a href="https://github.com/reva572/ai-engineering-portfolio/tree/main/split-audit" target="_blank" rel="noopener noreferrer">Train/Evaluation Split Audit</a></h3>
           <p>This tool checks for text shared by training and evaluation files after normalizing the text. It reports line numbers so you can inspect possible duplicates.</p>
+          <details class="explanation">
+            <summary>How it works<span class="sr"> for Train/Evaluation Split Audit</span></summary>
+            <p>The audit standardizes capitalization, spacing and equivalent Unicode characters before looking up each evaluation record in the training set. It lists the matching line numbers for manual review.</p>
+            <p><strong>Example</strong> The sample flags “EXPORT  my invoices” even with extra spaces and different capitalization. It can still miss a paraphrase such as “Save my bills.”</p>
+          </details>
         </article>
         <article>
           <h3><a href="https://github.com/reva572/ai-engineering-portfolio/tree/main/transcript-audit" target="_blank" rel="noopener noreferrer">Transcript Error Audit</a></h3>
-          <p>Changing “three boxes” to “two boxes” can earn the same error score as adding “please.” The audit lists each word that was added, removed or replaced.</p>
+          <p>Compare a speech transcript with a human reference to see which words the system added, dropped or replaced.</p>
+          <details class="explanation">
+            <summary>How it works<span class="sr"> for Transcript Error Audit</span></summary>
+            <p>The audit finds the fewest word insertions, deletions and replacements needed to turn the reference sentence into the transcript. It divides that count by the number of reference words.</p>
+            <p><strong>Example</strong> For “send three boxes,” both “send two boxes” and “please send three boxes” have one error in three words. Reviewing the edits shows that only the first changes the order quantity.</p>
+          </details>
         </article>
         <article>
           <h3><a href="https://github.com/reva572/ai-engineering-portfolio/tree/main/confidence-calibration" target="_blank" rel="noopener noreferrer">Probability Calibration Check</a></h3>
           <p>When a model predicts a 90% chance of escalation, how often do tickets actually escalate? This check compares saved probabilities with observed outcomes.</p>
+          <details class="explanation">
+            <summary>How it works<span class="sr"> for Probability Calibration Check</span></summary>
+            <p>The checker groups predictions into four probability ranges. Within each range, it compares the average predicted probability with the fraction of tickets that actually escalated.</p>
+            <p><strong>Example</strong> Of four sample tickets assigned a 90% probability, three escalated. That’s 75%. With so few cases, a single different outcome would move the observed rate by 25 percentage points.</p>
+          </details>
         </article>
       </details>
       <details>
@@ -86,18 +131,38 @@
         <article>
           <h3><a href="https://github.com/reva572/ai-engineering-portfolio/tree/main/retrieval-eval" target="_blank" rel="noopener noreferrer">Retrieval Evaluation</a></h3>
           <p>A search system can find the right help article but bury it in the results. This tool compares ranked results with labeled queries before an assistant writes an answer.</p>
+          <details class="explanation">
+            <summary>How it works<span class="sr"> for Retrieval Evaluation</span></summary>
+            <p>Hit rate checks whether a relevant article appears in the first two results. Reciprocal rank gives a first-place match one point and a second-place match half a point.</p>
+            <p><strong>Example</strong> Both sample searches find a relevant article. Moving the password reset article from second to first raises the average reciprocal rank from 0.75 to 1.00, even though the hit rate stays at 100%.</p>
+          </details>
         </article>
         <article>
           <h3><a href="https://github.com/reva572/ai-engineering-portfolio/tree/main/context-budget" target="_blank" rel="noopener noreferrer">Context Budget Checker</a></h3>
           <p>A sample returns policy has an exception for sale items. This experiment shows how reordering passages can fit both rules into a limited amount of model input.</p>
+          <details class="explanation">
+            <summary>How it works<span class="sr"> for Context Budget Checker</span></summary>
+            <p>The checker reads passages in the order returned by search. It keeps each whole passage that fits in the remaining token budget, then checks whether the chosen text contains the evidence needed to answer.</p>
+            <p><strong>Example</strong> In the sample, a general FAQ takes up space and pushes the sale exception out of a 100-token budget. Moving the exception ahead of the FAQ lets both required passages fit in 85 tokens.</p>
+          </details>
         </article>
         <article>
           <h3><a href="https://github.com/reva572/ai-engineering-portfolio/tree/main/batch-padding" target="_blank" rel="noopener noreferrer">Inference Batch Padding</a></h3>
           <p>Short inputs need extra space when a model processes them alongside longer ones. This estimator compares the amount of padding before and after sorting inputs by length.</p>
+          <details class="explanation">
+            <summary>How it works<span class="sr"> for Inference Batch Padding</span></summary>
+            <p>A batch gives each input as many slots as its longest member. The estimator counts the empty slots when inputs arrive in their original order, then repeats the count after sorting by length.</p>
+            <p><strong>Example</strong> Pairing an 8-token input with a 100-token input adds 92 empty slots. Across six sample inputs, sorting reduces padding from 264 slots to 88. The experiment measures space, not runtime.</p>
+          </details>
         </article>
         <article>
           <h3><a href="https://github.com/reva572/ai-engineering-portfolio/tree/main/cache-replay" target="_blank" rel="noopener noreferrer">Inference Cache Replay</a></h3>
           <p>This simulation replays a sequence of requests to count how many model calls a cache could save. When the cache fills up, it removes the least recently used response.</p>
+          <details class="explanation">
+            <summary>How it works<span class="sr"> for Inference Cache Replay</span></summary>
+            <p>Each request has a key. If its response is already stored, the simulator counts a hit. Otherwise it counts a model call and stores the result, replacing the least recently used entry when necessary.</p>
+            <p><strong>Example</strong> In a six-request sample, two storage slots require four model calls. With a third slot, the opening-hours response stays available until the next request, saving one call.</p>
+          </details>
         </article>
       </details>
       <details>
@@ -105,14 +170,29 @@
         <article>
           <h3><a href="https://github.com/reva572/ai-engineering-portfolio/tree/main/cafe-forecast" target="_blank" rel="noopener noreferrer">Café Order Forecast</a></h3>
           <p>Should a café plan for yesterday’s demand or last week’s orders on the same weekday? I compared both forecasts over 14 days of sample data using the average size of each error.</p>
+          <details class="explanation">
+            <summary>How it works<span class="sr"> for Café Order Forecast</span></summary>
+            <p>For each test day, the program uses only earlier order counts. It measures how far each guess was from the actual count and averages those distances so overestimates cannot cancel out underestimates.</p>
+            <p><strong>Example</strong> The sample café has busier weekends. For the next Monday, copying Sunday gives 81 orders, while copying the previous Monday gives 44. The difference shows why the day of the week matters.</p>
+          </details>
         </article>
         <article>
           <h3><a href="https://github.com/reva572/ai-engineering-portfolio/tree/main/topic-drift" target="_blank" rel="noopener noreferrer">Support Topic Drift Monitor</a></h3>
           <p>This tool compares the share of tickets in each topic across two CSV files. It highlights shifts in the mix of questions, such as a rise in billing requests.</p>
+          <details class="explanation">
+            <summary>How it works<span class="sr"> for Support Topic Drift Monitor</span></summary>
+            <p>The monitor divides the number of tickets in each topic by the total for that period. Comparing these shares makes it possible to compare periods with different ticket volumes.</p>
+            <p><strong>Example</strong> Billing rises from 2 of 8 tickets to 5 of 8 in the sample. That’s a jump from 25% to 62.5%. It suggests billing deserves more evaluation coverage, but says nothing about answer quality on its own.</p>
+          </details>
         </article>
         <article>
           <h3><a href="https://github.com/reva572/ai-engineering-portfolio/tree/main/model-selector" target="_blank" rel="noopener noreferrer">Model Selector</a></h3>
           <p>Given a minimum accuracy and a response time limit, this tool filters out models that miss either requirement and compares the cost of the remaining options per thousand requests.</p>
+          <details class="explanation">
+            <summary>How it works<span class="sr"> for Model Selector</span></summary>
+            <p>First, the selector checks accuracy and response time. It uses the time within which 95% of requests finish so that slow requests count in the decision. It then ranks eligible models by cost.</p>
+            <p><strong>Example</strong> In the fictional benchmark, Steady meets the 90% accuracy and 500 ms limits at $0.85 per thousand requests. Raising the accuracy requirement to 95% leaves no eligible model at that speed.</p>
+          </details>
         </article>
       </details>
       <p><a href="https://github.com/reva572/ai-engineering-portfolio" target="_blank" rel="noopener noreferrer">Explore the full repository on GitHub</a></p>
@@ -123,10 +203,20 @@
         <article>
           <small>Terminal · Python · Git</small><h3><a href="https://github.com/reva572/digital-detective-8549" target="_blank" rel="noopener noreferrer">Digital Detective</a></h3>
           <p>I documented nine exercises on computer systems and networking, including terminal file management, number conversion in Python and version control with Git.</p>
+          <details class="explanation">
+            <summary>How it works<span class="sr"> for Digital Detective</span></summary>
+            <p>I worked through nine missions and documented the steps in GitHub. In the number systems exercise, I converted decimal values to binary by hand to understand how each binary digit gets its value.</p>
+            <p><strong>Example</strong> Starting with 13, repeatedly divide by two and record the remainders 1, 0, 1, 1. Reading them in reverse gives 1101. You can check the result by adding 8 + 4 + 1.</p>
+          </details>
         </article>
         <article>
           <small>Python · Image processing</small><h3><a href="https://github.com/reva572/worksheet-13b-pillow-graphviz" target="_blank" rel="noopener noreferrer">Graphviz &amp; Pillow</a></h3>
           <p>I used Graphviz to arrange connected steps into a horizontal flowchart. My Python script then uses Pillow to add a title and a lavender background before saving the image.</p>
+          <details class="explanation">
+            <summary>How it works<span class="sr"> for Graphviz &amp; Pillow</span></summary>
+            <p>Graphviz connects three labeled steps with arrows and saves the diagram as a PNG. Pillow reads the image dimensions and creates a matching canvas with 100 extra pixels of height.</p>
+            <p><strong>Example</strong> The script writes “MY WORKFLOW” in the new space and places the Start → Process → End diagram below it. This keeps the title clear of the arrows without resizing the diagram.</p>
+          </details>
         </article>
       </div>
     </section>

@@ -38,8 +38,8 @@ section { margin: 44px 0; scroll-margin-top: 24px; }
 small { display: block; font-size: .83rem; color: #365f69; font-weight: 600; margin-bottom: 12px; }
 article p { font-size: .96rem; margin: 9px 0 0; }
 h3 a::after { content: " ↗"; color: #a32233; }
-details { border-top: 1px solid #cfd9da; }
-details:last-of-type { border-bottom: 1px solid #cfd9da; margin-bottom: 18px; }
+#lab > details { border-top: 1px solid #cfd9da; }
+#lab > details:last-of-type { border-bottom: 1px solid #cfd9da; margin-bottom: 18px; }
 summary { font-weight: 600; cursor: pointer; padding: 15px 0; }
 summary::marker, summary:hover { color: #a32233; }
 summary span { font-size: .88rem; color: #46636c; }
@@ -120,4 +120,27 @@ body:has(#pause:checked) .winter::after { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   .winter::before, .winter::after { animation-play-state: paused; }
   label { display: none; }
+}
+
+/* Each project has a keyboard-accessible walkthrough. */
+.cards { align-items: start; }
+.explanation summary {
+  color: #365f69;
+  font-size: .92rem;
+  padding: 10px 0 2px;
+}
+.explanation summary:hover { text-decoration: underline; }
+.explanation p { margin: 8px 0 12px; }
+.explanation p:last-child { margin-bottom: 0; }
+.explanation strong {
+  display: block;
+  color: #365f69;
+  font-size: .86rem;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
