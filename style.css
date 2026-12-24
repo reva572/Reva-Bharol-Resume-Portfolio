@@ -7,46 +7,55 @@
 
 body {
   max-width: 740px;
-  margin: 0 auto;
+  margin: auto;
   padding: 64px 24px 32px;
   font: 16px/1.6 Inter, Arial, sans-serif;
   background: #faf9f6;
-  color: #201e22;
+  color: #20252c;
 }
-
-header {
-  display: flex;
-  align-items: flex-start;
-  gap: 28px;
-  margin-bottom: 48px;
-}
-
-img { border-radius: 50%; }
-h1, h2, h3 { margin: 0; line-height: 1.2; }
-h1 { font-size: 3rem; letter-spacing: -0.055em; }
-h2 { font-size: 1.55rem; margin-bottom: 16px; }
-h3 { font-size: 1.12rem; }
-p { margin: 6px 0 0; color: #555359; }
-header p { max-width: 520px; margin: 10px 0 16px; }
-nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
-
-a, span { color: #ad2434; }
-a { font-weight: 600; text-underline-offset: 4px; }
+header { display: flex; align-items: flex-start; gap: 28px; }
+img { border-radius: 50%; border: 4px solid #e0edf1; }
+h1, h2, h3 { line-height: 1.2; margin: 0; letter-spacing: -.035em; }
+h1 { font-size: 3.5rem; letter-spacing: -.055em; }
+h1 span { color: #ad2434; }
+h2 { font-size: 1.75rem; margin-bottom: 18px; }
+h3 { font-size: 1.2rem; }
+p { margin: 0 0 18px; color: #454e57; }
+.subtitle { margin: 4px 0 14px; color: #365f69; font-weight: 600; }
+nav { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; font-size: .94rem; }
+a { color: #a32233; text-underline-offset: 4px; font-weight: 600; }
 a:hover { text-decoration-thickness: 2px; }
-a:focus-visible { outline: 2px solid #ad2434; outline-offset: 4px; }
-
-article { border-top: 1px solid #dad7d3; padding: 19px 0; }
-article a { color: inherit; text-decoration: none; }
-article a::after { content: " ↗"; color: #ad2434; }
-article a:hover { color: #ad2434; text-decoration: underline; }
-footer { border-top: 1px solid #dad7d3; padding-top: 24px; color: #656168; font-size: 0.875rem; }
-
-@media (max-width: 600px) {
-  body { padding: 32px 20px; }
-  header { flex-direction: column; gap: 16px; margin-bottom: 36px; }
+:focus-visible { outline: 3px solid #a32233; outline-offset: 4px; }
+.button { padding: 9px 16px; background: #a32233; color: #fffafa; border-radius: 8px; text-decoration: none; }
+.button:hover { background: #801a29; }
+.sections { margin-top: 36px; padding: 14px 0; border-block: 1px solid #cfd9da; }
+.sections a, h3 a { color: inherit; text-decoration: none; }
+.sections a:hover, h3 a:hover { text-decoration: underline; color: #a32233; }
+label { margin-left: auto; font-size: .88rem; color: #46565d; }
+section { margin: 44px 0; scroll-margin-top: 24px; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cards article { border: 1px solid #d3dfe1; border-radius: 14px; background: #f3f8f9; padding: 22px; }
+small { display: block; font-size: .83rem; color: #365f69; font-weight: 600; margin-bottom: 12px; }
+article p { font-size: .96rem; margin: 9px 0 0; }
+h3 a::after { content: " ↗"; color: #a32233; }
+details { border-top: 1px solid #cfd9da; }
+details:last-of-type { border-bottom: 1px solid #cfd9da; margin-bottom: 18px; }
+summary { font-weight: 600; cursor: pointer; padding: 15px 0; }
+summary::marker, summary:hover { color: #a32233; }
+summary span { font-size: .88rem; color: #46636c; }
+details article { border-left: 3px solid #c0d6db; margin: 6px 0 22px 7px; padding-left: 18px; }
+details h3 { font-size: 1.08rem; }
+footer { border-top: 1px solid #cfd9da; padding-top: 20px; font-size: .9rem; }
+@media (max-width: 700px) {
+  body { padding: 28px 20px; }
+  header { flex-direction: column; gap: 16px; }
   img { width: 76px; height: 76px; }
-  h1 { font-size: 2.4rem; }
-  nav { font-size: 0.9rem; column-gap: 14px; }
+  h1 { font-size: 2.5rem; }
+  h2 { font-size: 1.5rem; }
+  nav { gap: 12px 16px; font-size: .87rem; }
+  label { margin: 0; }
+  .cards { grid-template-columns: 1fr; }
+  section { margin: 34px 0; }
 }
 
 /* Keep the illustration in the space beside the reading column. */
@@ -110,5 +119,5 @@ body:has(#pause:checked) .winter::after { animation-play-state: paused; }
 }
 @media (prefers-reduced-motion: reduce) {
   .winter::before, .winter::after { animation-play-state: paused; }
-  footer label { display: none; }
+  label { display: none; }
 }

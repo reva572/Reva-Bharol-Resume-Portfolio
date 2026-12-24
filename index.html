@@ -4,54 +4,139 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Reva Bharol | Portfolio</title>
-  <meta name="description" content="Six projects by Reva Bharol, an AI and machine learning student in Bengaluru.">
+  <meta name="description" content="Reva Bharol’s Python projects and AI experiments in model evaluation, language processing and forecasting.">
   <link rel="icon" href="reva.jpg">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <div class="winter" aria-hidden="true"></div>
-  <header>
-    <img src="reva.jpg" width="104" height="104" alt="Pixel art portrait of Reva in the snow">
+  <header id="top">
+    <img src="reva.jpg" width="112" height="112" alt="Pixel art portrait of Reva in the snow">
     <div>
       <h1>Reva Bharol<span>.</span></h1>
-      <p>Originally from Shimla, Himachal Pradesh, I am pursuing a B.Tech in Computer Science and Engineering with a specialization in AI and machine learning at Newton School of Technology in Bengaluru.</p>
-      <p>I use Python to build tools for tasks such as filtering spam and recommending movies. I am currently learning HTML and CSS to create responsive, accessible websites.</p>
-      <nav>
+      <p class="subtitle">AI &amp; machine learning student · Bengaluru</p>
+      <p>I build Python tools and test how AI systems make decisions. I’m especially interested in what a single score can hide, like two transcripts with the same error rate but very different meanings.</p>
+      <nav aria-label="Profile">
+        <a class="button" href="Reva_Bharol_Resume.pdf" target="_blank" rel="noopener noreferrer">View résumé</a>
         <a href="https://github.com/reva572" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/reva-b-030734333/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="mailto:revabharol@gmail.com">Email</a>
-        <a href="Reva_Bharol_Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé</a>
       </nav>
     </div>
   </header>
-
+  <nav class="sections" aria-label="On this page">
+    <a href="#featured">Featured projects</a>
+    <a href="#lab">AI experiments</a>
+    <a href="#about">About</a>
+    <label><input type="checkbox" id="pause"> Pause snow</label>
+  </nav>
   <main>
-    <h2>Projects</h2>
-    <article>
-      <h3><a href="https://github.com/reva572/worksheet-13b-pillow-graphviz" target="_blank" rel="noopener noreferrer">Graphviz &amp; Pillow</a></h3>
-      <p>Draws a flowchart with Graphviz, then adds a title and background with Pillow.</p>
-    </article>
-    <article>
-      <h3><a href="https://github.com/reva572/digital-detective-8549" target="_blank" rel="noopener noreferrer">Digital Detective</a></h3>
-      <p>Nine hands-on exercises exploring operating systems, terminal commands and networks.</p>
-    </article>
-    <article>
-      <h3><a href="https://github.com/reva572/timekeeper-local-agent" target="_blank" rel="noopener noreferrer">Timekeeper Local Agent</a></h3>
-      <p>Logs work sessions, tracks weekly goals and shows time reports offline on a Mac.</p>
-    </article>
-    <article>
-      <h3><a href="https://github.com/reva572/ai-engineering-portfolio/tree/main/spam-filter" target="_blank" rel="noopener noreferrer">SMS Spam Filter</a></h3>
-      <p>Classifies a text as spam or personal and shows which words influenced the result.</p>
-    </article>
-    <article>
-      <h3><a href="https://github.com/reva572/ai-engineering-portfolio/tree/main/movie-recommender" target="_blank" rel="noopener noreferrer">Movie Recommender</a></h3>
-      <p>Suggests movies based on a favorite and explains which genres they share.</p>
-    </article>
-    <article>
-      <h3><a href="https://polyglot-one-mauve.vercel.app/app" target="_blank" rel="noopener noreferrer">Flomera · Live app</a></h3>
-      <p>Translates voice calls in both directions and displays live captions for both callers.</p>
-    </article>
+    <section id="featured">
+      <h2>Featured projects</h2>
+      <div class="cards">
+        <article>
+          <small>Python · Ollama · SQLite</small><h3><a href="https://github.com/reva572/timekeeper-local-agent" target="_blank" rel="noopener noreferrer">Timekeeper Local Agent</a></h3>
+          <p>Type “Log 30 minutes on Atlas” and Hermes 3 selects a Python tool to save the session in SQLite. The agent also tracks weekly goals and generates reports offline on Apple Silicon Macs.</p>
+        </article>
+        <article>
+          <small>Live app · Voice translation</small><h3><a href="https://polyglot-one-mauve.vercel.app/app" target="_blank" rel="noopener noreferrer">Flomera</a></h3>
+          <p>Two callers can speak different languages and read captions in their own language. With both callers’ consent, the app translates live speech between Hindi, Kannada, Tamil, Telugu and Marathi.</p>
+        </article>
+      </div>
+    </section>
+    <section id="lab">
+      <h2>AI engineering experiments</h2>
+      <p>Fourteen small Python projects, each built around a question. Open a topic to browse the experiments, then select a title to see the code and examples.</p>
+      <details open>
+        <summary>Classification &amp; recommendations <span>(3)</span></summary>
+        <article>
+          <h3><a href="https://github.com/reva572/ai-engineering-portfolio/tree/main/spam-filter" target="_blank" rel="noopener noreferrer">SMS Spam Filter</a></h3>
+          <p>How does a spam filter read “Free for lunch?” This demo learns word frequencies from 12 sample texts and shows which words point toward spam or a personal message.</p>
+        </article>
+        <article>
+          <h3><a href="https://github.com/reva572/ai-engineering-portfolio/tree/main/movie-recommender" target="_blank" rel="noopener noreferrer">Movie Recommender</a></h3>
+          <p>Pick a favorite from six fictional films. The program ranks up to three matches by the fraction of genre tags the films share and lists the tags behind each suggestion.</p>
+        </article>
+        <article>
+          <h3><a href="https://github.com/reva572/ai-engineering-portfolio/tree/main/ticket-router" target="_blank" rel="noopener noreferrer">Support Ticket Router</a></h3>
+          <p>The router compares a new message with nine labeled examples. It sends “I was charged twice” to Billing and flags requests that match two teams for human review.</p>
+        </article>
+      </details>
+      <details>
+        <summary>Model evaluation <span>(4)</span></summary>
+        <article>
+          <h3><a href="https://github.com/reva572/ai-engineering-portfolio/tree/main/answer-regression" target="_blank" rel="noopener noreferrer">Answer Regression Checker</a></h3>
+          <p>Two versions of an assistant both score 3 out of 4 in the sample. Comparing their answers side by side reveals a fixed multiplication error and a new mistake about a planet.</p>
+        </article>
+        <article>
+          <h3><a href="https://github.com/reva572/ai-engineering-portfolio/tree/main/split-audit" target="_blank" rel="noopener noreferrer">Train/Evaluation Split Audit</a></h3>
+          <p>This tool checks for text shared by training and evaluation files after normalizing the text. It reports line numbers so you can inspect possible duplicates.</p>
+        </article>
+        <article>
+          <h3><a href="https://github.com/reva572/ai-engineering-portfolio/tree/main/transcript-audit" target="_blank" rel="noopener noreferrer">Transcript Error Audit</a></h3>
+          <p>Changing “three boxes” to “two boxes” can earn the same error score as adding “please.” The audit lists each word that was added, removed or replaced.</p>
+        </article>
+        <article>
+          <h3><a href="https://github.com/reva572/ai-engineering-portfolio/tree/main/confidence-calibration" target="_blank" rel="noopener noreferrer">Probability Calibration Check</a></h3>
+          <p>When a model predicts a 90% chance of escalation, how often do tickets actually escalate? This check compares saved probabilities with observed outcomes.</p>
+        </article>
+      </details>
+      <details>
+        <summary>Search &amp; language models <span>(4)</span></summary>
+        <article>
+          <h3><a href="https://github.com/reva572/ai-engineering-portfolio/tree/main/retrieval-eval" target="_blank" rel="noopener noreferrer">Retrieval Evaluation</a></h3>
+          <p>A search system can find the right help article but bury it in the results. This tool compares ranked results with labeled queries before an assistant writes an answer.</p>
+        </article>
+        <article>
+          <h3><a href="https://github.com/reva572/ai-engineering-portfolio/tree/main/context-budget" target="_blank" rel="noopener noreferrer">Context Budget Checker</a></h3>
+          <p>A sample returns policy has an exception for sale items. This experiment shows how reordering passages can fit both rules into a limited amount of model input.</p>
+        </article>
+        <article>
+          <h3><a href="https://github.com/reva572/ai-engineering-portfolio/tree/main/batch-padding" target="_blank" rel="noopener noreferrer">Inference Batch Padding</a></h3>
+          <p>Short inputs need extra space when a model processes them alongside longer ones. This estimator compares the amount of padding before and after sorting inputs by length.</p>
+        </article>
+        <article>
+          <h3><a href="https://github.com/reva572/ai-engineering-portfolio/tree/main/cache-replay" target="_blank" rel="noopener noreferrer">Inference Cache Replay</a></h3>
+          <p>This simulation replays a sequence of requests to count how many model calls a cache could save. When the cache fills up, it removes the least recently used response.</p>
+        </article>
+      </details>
+      <details>
+        <summary>Forecasting &amp; monitoring <span>(3)</span></summary>
+        <article>
+          <h3><a href="https://github.com/reva572/ai-engineering-portfolio/tree/main/cafe-forecast" target="_blank" rel="noopener noreferrer">Café Order Forecast</a></h3>
+          <p>Should a café plan for yesterday’s demand or last week’s orders on the same weekday? I compared both forecasts over 14 days of sample data using the average size of each error.</p>
+        </article>
+        <article>
+          <h3><a href="https://github.com/reva572/ai-engineering-portfolio/tree/main/topic-drift" target="_blank" rel="noopener noreferrer">Support Topic Drift Monitor</a></h3>
+          <p>This tool compares the share of tickets in each topic across two CSV files. It highlights shifts in the mix of questions, such as a rise in billing requests.</p>
+        </article>
+        <article>
+          <h3><a href="https://github.com/reva572/ai-engineering-portfolio/tree/main/model-selector" target="_blank" rel="noopener noreferrer">Model Selector</a></h3>
+          <p>Given a minimum accuracy and a response time limit, this tool filters out models that miss either requirement and compares the cost of the remaining options per thousand requests.</p>
+        </article>
+      </details>
+      <p><a href="https://github.com/reva572/ai-engineering-portfolio" target="_blank" rel="noopener noreferrer">Explore the full repository on GitHub</a></p>
+    </section>
+    <section>
+      <h2>Programming foundations</h2>
+      <div class="cards">
+        <article>
+          <small>Terminal · Python · Git</small><h3><a href="https://github.com/reva572/digital-detective-8549" target="_blank" rel="noopener noreferrer">Digital Detective</a></h3>
+          <p>I documented nine exercises on computer systems and networking, including terminal file management, number conversion in Python and version control with Git.</p>
+        </article>
+        <article>
+          <small>Python · Image processing</small><h3><a href="https://github.com/reva572/worksheet-13b-pillow-graphviz" target="_blank" rel="noopener noreferrer">Graphviz &amp; Pillow</a></h3>
+          <p>I used Graphviz to arrange connected steps into a horizontal flowchart. My Python script then uses Pillow to add a title and a lavender background before saving the image.</p>
+        </article>
+      </div>
+    </section>
+    <section id="about">
+      <h2>About me</h2>
+      <p>I’m from Shimla, Himachal Pradesh. In 2026, I began my B.Tech in Computer Science and Engineering at Newton School of Technology in Bengaluru, specializing in artificial intelligence and machine learning.</p>
+      <p>I’m currently learning HTML and CSS. I built this portfolio with both, using SVG illustrations and CSS animations to bring a little of Shimla’s winter to the page.</p>
+      <a href="mailto:revabharol@gmail.com">revabharol@gmail.com</a>
+    </section>
   </main>
-  <footer>© 2026 Reva Bharol <label><input type="checkbox" id="pause"> Pause snow</label></footer>
+  <footer>© 2026 Reva Bharol <a href="#top">Back to top</a></footer>
 </body>
 </html>
